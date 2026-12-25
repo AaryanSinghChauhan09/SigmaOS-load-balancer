@@ -1,17 +1,17 @@
 [component]
 name = "SigmaOS-load-balancer"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-load-balancer component"
+description = "Backend pool with health checks and selection algorithms (round-robin, smooth weighted round-robin, least-connections)"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["backend-pool", "health-checks", "load-balancing"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "12 tests green incl. exact 5:1:1 smooth-WRR distribution, health fail/recover hysteresis, atomic JSON persistence roundtrip; CLI e2e verified (add/pick/health/conn/list --json)"
+next_milestone = "HTTP/command health checks, consistent-hash algorithm, session stickiness, metrics export"
