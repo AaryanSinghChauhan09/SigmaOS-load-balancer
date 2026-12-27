@@ -189,11 +189,10 @@ fn cmd_list(args: &[String]) -> ExitCode {
 }
 
 fn cmd_pick(args: &[String]) -> ExitCode {
-    let algo = match opt(args, "--algo").as_deref().unwrap_or("rr") {
-        s => match Algorithm::parse(s) {
-            Some(a) => a,
-            None => return fail(&format!("unknown --algo: {s}")),
-        },
+    let s = opt(args, "--algo").unwrap_or_else(|| "rr".to_string());
+    let algo = match Algorithm::parse(&s) {
+        Some(a) => a,
+        None => return fail(&format!("unknown --algo: {s}")),
     };
     let n: usize = opt(args, "--n").and_then(|v| v.parse().ok()).unwrap_or(10);
     let pool = match load_pool(args) {
