@@ -23,3 +23,16 @@ Four modules behind one lib; pool state is plain serde JSON (no unsafe, no I/O i
 ## 4. Honest limits & scope split
 
 Control plane only — no TLS termination, proxying, or listeners; data path must call `pick`/`conn_open`/`conn_close`. Health checks are TCP-connect liveness (no HTTP/command checks yet). WRR state is per-`Balancer`-instance. Distinct from published `SigmaOS-network-config`/netplan (interface config) — this owns upstream server pools.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** HTTP/command health checks, consistent-hash algorithm, session stickiness, metrics export
+- **Test evidence:** 12 tests green incl. exact 5:1:1 smooth-WRR distribution, health fail/recover hysteresis, atomic JSON persistence roundtrip; CLI e2e verified (add/pick/health/conn/list --json)
+- Declared next milestone: HTTP/command health checks, consistent-hash algorithm, session stickiness, metrics export
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
