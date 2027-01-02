@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-load-balancer — backend pool CLI.
 //!
 //!   add ID ADDR [--weight N]          add backend (ADDR = ip:port)
