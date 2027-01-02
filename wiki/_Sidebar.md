@@ -1,6 +1,7 @@
 ## SigmaOS-load-balancer
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-load-balancer — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-load-balancer — Regression Matrix
 - [SIGMAOS-LOAD-BALANCER_Wiki](SIGMAOS-LOAD-BALANCER_Wiki.md) — SigmaOS-SigmaOS-load-balancer Component Wiki
 
